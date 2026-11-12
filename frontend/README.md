@@ -100,6 +100,17 @@ Set `type="submit"` for form submission. Provide an accessible name such as
 for variants and states in both themes. Style disabled Base UI buttons with
 `data-disabled` to also cover `focusableWhenDisabled`.
 
+### Input
+
+Import `Input` from `@/components/ui/input`. It accepts native input props.
+Use `defaultValue` for an uncontrolled input. For a controlled input, update
+`value` in `onChange`. The native `size` prop is a character count.
+
+Provide a visible label linked with `htmlFor` and `id`, or an `aria-label`.
+Use `aria-invalid` with `aria-describedby` to associate an error message.
+See the [Input stories](src/components/ui/input.stories.ts) for input types,
+disabled and read-only states, errors, and keyboard focus in both themes.
+
 ### Color aliases scheduled for removal
 
 Use canonical semantic names in new code. These aliases support existing primitives:

@@ -87,6 +87,11 @@ the ring color and `background` for the offset. Invalid inputs keep the error
 border and use the error color for their ring. The dark input glow can
 supplement this solid ring.
 
+### Input sizing
+
+Use a 40px height and 12px horizontal padding for the default form input in
+both themes.
+
 ### Button treatments
 
 In both themes:
