@@ -3,6 +3,9 @@
 The frontend uses React, TypeScript, Vite, and Tailwind CSS. Storybook displays
 the UI primitives and their states.
 
+See the [component inventory](COMPONENTS.md) for implementation status,
+design references, and open specifications.
+
 ## Development
 
 Install workspace dependencies and start the frontend from the repository root:

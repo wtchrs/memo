@@ -48,6 +48,13 @@ for token files, Tailwind utilities, and component migration instructions.
 - Use the [light dashboard's memo-card hover shadow](dashboard/code.html)
   for light level 2, whose value DESIGN.md does not specify.
 
+### Editor scope
+
+For the initial memo editor, use raw Markdown input instead of the referenced
+rich text editor; defer rich text editing and its formatting toolbar.
+See the [component inventory](../../../frontend/COMPONENTS.md) for component
+status and open specifications.
+
 ### Semantic color roles
 
 Use shadcn-compatible component roles, separate from the source palette.

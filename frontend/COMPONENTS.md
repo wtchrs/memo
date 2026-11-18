@@ -1,0 +1,111 @@
+# Frontend component inventory
+
+This document tracks UI primitives and composite components for the frontend.
+Names describe responsibilities. They do not require separate files or packages.
+Use existing components, semantic HTML, or CSS when these meet the need.
+
+Follow the [Stitch interpretation rules](../docs/design/stitch/README.md#using-the-references).
+Screen examples do not establish feature requirements. Entries marked `Review`
+need a scope decision before implementation.
+
+## Status
+
+Implementation and specification status are independent:
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| Implementation | Implemented | Component code exists. |
+| Implementation | Planned | Included in the implementation scope; code does not exist yet. |
+| Implementation | Review | Candidate; inclusion depends on a scope decision or a stated condition. |
+| Implementation | Deferred | Postponed in favor of the current approach. |
+| Specification | Baseline | Linked references define a starting point, not a complete behavior specification. |
+| Specification | Pending | The purpose is known, but detailed behavior or presentation remains open. |
+
+Update this inventory when scope, specifications, or implementation status change.
+Keep usage instructions in the [frontend README](README.md) and examples in
+Storybook. Keep change history in Git.
+
+## UI primitives
+
+| Component | Implementation | Specification | Purpose and references |
+| --- | --- | --- | --- |
+| Button | Implemented | Baseline | Actions and icon buttons. [Code](src/components/ui/button.tsx), [stories](src/components/ui/button.stories.ts), [usage](README.md#button). |
+| Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](README.md#input). |
+| Card | Planned | Baseline | Memo, search result, and tag surfaces. [Light component rules](../docs/design/stitch/cognitive_architecture/DESIGN.md#components), [dark component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Badge / Chip | Planned | Baseline | Tags and counts, including active states. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Checkbox | Planned | Baseline | Checklist state. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Kbd | Planned | Baseline | Shortcut hints in search fields and the quick switcher. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| InputGroup | Planned | Baseline | Input with an icon, shortcut hint, or clear action. [Search HTML](../docs/design/stitch/search/code.html). |
+| Select | Planned | Baseline | Search result sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
+| Toggle / ToggleGroup | Planned | Baseline | Selected view mode. [Tags HTML](../docs/design/stitch/tag/code.html). |
+| Separator | Planned | Baseline | Card, panel, and toolbar divisions. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| Dialog | Planned | Baseline | Quick switcher modal. [Overlay and component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md). |
+| Command / Listbox | Planned | Baseline | Searchable quick switcher results with keyboard selection. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Sheet / Drawer | Planned | Baseline | Navigation on smaller screens. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
+| Textarea | Planned | Pending | Raw Markdown input. Define sizing, scrolling, and keyboard behavior for the editor. See the [editor scope decision](../docs/design/stitch/README.md#editor-scope). |
+| Highlight | Planned | Baseline | Search matches in memo snippets. [Search HTML](../docs/design/stitch/search/code.html). |
+| Switch | Review | Baseline | Boolean properties if the corresponding features are included. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| Breadcrumb | Review | Baseline | Memo location if a hierarchy is included. [Editor HTML](../docs/design/stitch/editor/code.html). |
+
+## Composite components
+
+Composite components combine UI primitives with application content and behavior.
+
+| Component | Implementation | Specification | Responsibility and references |
+| --- | --- | --- | --- |
+| AppShell | Planned | Baseline | Navigation, workspace, and responsive layout. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
+| SidebarNavigation / NavigationItem | Planned | Baseline | Navigation links and active state. [Component rules](../docs/design/stitch/cognitive_architecture/DESIGN.md#components). |
+| MobileHeader / MobileNavigation | Planned | Baseline | Compact header and navigation drawer. [Dashboard HTML](../docs/design/stitch/dashboard/code.html), [layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
+| MemoSearchField / TagSearchField | Planned | Baseline | Search inputs with contextual controls. [Dashboard HTML](../docs/design/stitch/dashboard/code.html), [tags HTML](../docs/design/stitch/tag/code.html). |
+| QuickSwitcher | Planned | Baseline | Modal search with recent queries and memo results. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| MemoGrid | Planned | Baseline | Responsive memo card collection. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
+| MemoCard / ChecklistPreview | Planned | Baseline | Memo title, content preview, metadata, and checklist content. [Dashboard HTML](../docs/design/stitch/dashboard/code.html). |
+| TagChip / MemoMetadata | Planned | Baseline | Memo tags and dates. [Editor HTML](../docs/design/stitch/editor/code.html), [component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| SearchResultsHeader / SearchSortControl | Planned | Baseline | Result count and sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
+| SearchResultCard / SearchResultSnippet | Planned | Baseline | Memo match preview with highlighted query text. [Search HTML](../docs/design/stitch/search/code.html). |
+| EditorHeader | Planned | Baseline | Editor actions and save status. Confirm individual actions against application scope. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| MarkdownEditor | Planned | Pending | Raw Markdown editing with Textarea. Define editing behavior under the [editor scope decision](../docs/design/stitch/README.md#editor-scope). |
+| MarkdownContent | Planned | Pending | Read-only memo content using a Markdown renderer and Typeset. Define supported Markdown and renderer behavior. See [content styling](#content-styling-and-optional-code-components). |
+| ViewModeControl | Planned | Baseline | Grid or list selection. [Tags HTML](../docs/design/stitch/tag/code.html). |
+| TagCard / TagCollection | Planned | Baseline | Selectable tags with memo counts. [Tags HTML](../docs/design/stitch/tag/code.html). |
+| TaggedMemoList | Planned | Baseline | Memo previews for the selected tag. [Tags HTML](../docs/design/stitch/tag/code.html). |
+| MemoPropertiesPanel | Review | Baseline | Property controls and document information. Confirm each property against application scope. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| DocumentOutline | Review | Baseline | Heading navigation if included in the editor scope. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| MarkdownPreview | Review | Pending | Rendered preview if added to the editor. Decide whether to provide it and how to switch or arrange views. |
+| RichTextEditor | Deferred | Baseline | Rich text editing. See the [editor scope decision](../docs/design/stitch/README.md#editor-scope). |
+| FormattingToolbar | Deferred | Baseline | Rich text formatting controls. [Editor reference](../docs/design/stitch/editor/code.html). |
+
+## Required components with pending specifications
+
+These components are required. Stitch does not define their detailed behavior
+or presentation. Resolve the open points before implementing each component.
+
+| Component | Kind | Implementation | Specification | Purpose and open points |
+| --- | --- | --- | --- | --- |
+| Tooltip | UI | Planned | Pending | Explain icon actions. Define triggers, delay, placement, and keyboard and touch behavior. |
+| Popover | UI | Planned | Pending | Container for tag selection. Define placement, dismissal, and focus behavior with TagPicker. |
+| Combobox | UI | Planned | Pending | Search and select tags. Define matching, keyboard behavior, and selection feedback with TagPicker. |
+| TagPicker | Composite | Planned | Pending | Add memo tags with Popover and Combobox. Define multiple selection, duplicate handling, and whether users can create tags. |
+| Skeleton / Spinner | UI | Planned | Pending | Show loading. Define where each applies, display timing, and accessible status text. |
+| EmptyState | Composite | Planned | Pending | Explain empty memo, tag, and search results. Define copy and available actions for each context. |
+| Error and status feedback | UI / composite; split pending | Planned | Pending | Show progress, success, and failure. Define inline messages versus notifications, persistence, dismissal, retries, and assistive announcements. |
+
+Choose concrete feedback components, such as Alert, StatusMessage, or Toast,
+when their use cases are specified. A single Notification component is not yet
+an agreed interface.
+
+## Content styling and optional code components
+
+Use a Markdown renderer and [shadcn Typeset](https://ui.shadcn.com/docs/typeset)
+for basic rendered content, including inline code and code blocks. Typeset
+provides styles; it does not parse Markdown. Adapt its styles to the
+[Stitch code rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components).
+Language headers can be added in the renderer's code block output.
+
+| Component | Implementation | Specification | Adoption condition |
+| --- | --- | --- | --- |
+| InlineCode / CodeBlock | Review | Pending | Optional. Add dedicated components when copy actions or other behavior requires a reusable component interface. |
+
+Define the required behavior before adopting dedicated code components.
+The [shadcn Code Block](https://ui.shadcn.com/docs/components/base/code-block)
+is a candidate when those conditions apply.
