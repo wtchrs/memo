@@ -2,8 +2,6 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "@/lib/utils"
 
-// TODO: remove former input component and its story file
-
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     return (
         <InputPrimitive
