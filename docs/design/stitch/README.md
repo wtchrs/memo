@@ -40,7 +40,7 @@ Use the PNG files to view the exports without the HTML's external dependencies.
 
 This section records unresolved source conflicts, design additions, and intentional
 overrides. See the [frontend README](../../../frontend/README.md)
-for token files, Tailwind utilities, and component migration instructions.
+for token files, Tailwind utilities, and instructions for adding components.
 
 - Use the frontmatter background value, `#f7f9fb`, over the conflicting
   `#F8FAFC` in the light document's prose and search stylesheet.

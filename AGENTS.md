@@ -25,8 +25,9 @@
 - For states without a reference, follow the design principles and accessibility
   needs. These states include responsive layouts, keyboard focus, loading,
   errors, and empty content.
-- Keep frontend implementation and usage instructions in the
-  [frontend README](frontend/README.md).
+- Keep frontend implementation instructions in the
+  [frontend README](frontend/README.md). Keep component status and usage in the
+  [component inventory](frontend/COMPONENTS.md).
 - Keep the original Stitch file contents unchanged.
 
 ## Documentation

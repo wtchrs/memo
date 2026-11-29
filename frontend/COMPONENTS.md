@@ -1,7 +1,7 @@
 # Frontend component inventory
 
-This document tracks UI primitives and composite components for the frontend.
-Names describe responsibilities. They do not require separate files or packages.
+This document tracks UI primitives and composite components for the frontend
+and describes how to use implemented components. Names describe responsibilities. They do not require separate files or packages.
 Use existing components, semantic HTML, or CSS when these meet the need.
 
 Follow the [Stitch interpretation rules](../docs/design/stitch/README.md#using-the-references).
@@ -22,15 +22,15 @@ Implementation and specification status are independent:
 | Specification | Pending | The purpose is known, but detailed behavior or presentation remains open. |
 
 Update this inventory when scope, specifications, or implementation status change.
-Keep usage instructions in the [frontend README](README.md) and examples in
-Storybook. Keep change history in Git.
+Keep examples in Storybook and change history in Git. To add a shadcn component,
+follow the [frontend README](README.md#adding-shadcn-components).
 
 ## UI primitives
 
 | Component | Implementation | Specification | Purpose and references |
 | --- | --- | --- | --- |
-| Button | Implemented | Baseline | Actions and icon buttons. [Code](src/components/ui/button.tsx), [stories](src/components/ui/button.stories.ts), [usage](README.md#button). |
-| Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](README.md#input). |
+| Button | Implemented | Baseline | Actions and icon buttons. [Code](src/components/ui/button.tsx), [stories](src/components/ui/button.stories.ts), [usage](#button). |
+| Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](#input). |
 | Card | Planned | Baseline | Memo, search result, and tag surfaces. [Light component rules](../docs/design/stitch/cognitive_architecture/DESIGN.md#components), [dark component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Badge / Chip | Planned | Baseline | Tags and counts, including active states. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Checkbox | Planned | Baseline | Checklist state. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
@@ -109,3 +109,30 @@ Language headers can be added in the renderer's code block output.
 Define the required behavior before adopting dedicated code components.
 The [shadcn Code Block](https://ui.shadcn.com/docs/components/base/code-block)
 is a candidate when those conditions apply.
+
+## Component usage
+
+Describe non-obvious props, accessibility requirements, and styling constraints
+of implemented components. Storybook shows their variants and states.
+
+### Button
+
+Import `Button` from `@/components/ui/button`. Its API follows shadcn and its
+styles follow the
+[Stitch button decisions](../docs/design/stitch/README.md#button-treatments).
+
+Set `type="submit"` for form submission. Provide an accessible name such as
+`aria-label` for icon-only buttons. See the [Button stories](src/components/ui/button.stories.ts)
+for variants and states in both themes. Style disabled Base UI buttons with
+`data-disabled` to also cover `focusableWhenDisabled`.
+
+### Input
+
+Import `Input` from `@/components/ui/input`. It accepts native input props.
+Use `defaultValue` for an uncontrolled input. For a controlled input, update
+`value` in `onChange`. The native `size` prop is a character count.
+
+Provide a visible label linked with `htmlFor` and `id`, or an `aria-label`.
+Use `aria-invalid` with `aria-describedby` to associate an error message.
+See the [Input stories](src/components/ui/input.stories.ts) for input types,
+disabled and read-only states, errors, and keyboard focus in both themes.

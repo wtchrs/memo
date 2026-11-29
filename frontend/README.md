@@ -4,7 +4,7 @@ The frontend uses React, TypeScript, Vite, and Tailwind CSS. Storybook displays
 the UI primitives and their states.
 
 See the [component inventory](COMPONENTS.md) for implementation status,
-design references, and open specifications.
+design references, open specifications, and usage.
 
 ## Development
 
@@ -71,48 +71,12 @@ Heading primitive uses them.
 Use the configured `twMerge` from `src/utils/customTailwindMerge.ts` when
 merging component classes. Register new named text sizes there. This lets
 size overrides replace earlier sizes without removing text colors.
-When regenerating `cn()`, preserve its import of this configured function.
 
 ### Disabled styles
 
 The `disabled-bg`, `disabled-fg`, and `disabled-border` color utilities
 implement the [disabled control decisions](../docs/design/stitch/README.md#disabled-controls).
 Do not also reduce whole-control opacity; this would apply opacity twice.
-
-## shadcn migration
-
-Add components from `frontend` with `bunx --bun shadcn@latest add <name>`.
-[components.json](components.json) defines the generator settings.
-
-Reconcile generated styles with the Stitch design rules:
-
-- Replace generated radius classes using the
-  [Stitch interpretation rules](../docs/design/stitch/README.md#using-the-references).
-- Preserve semantic role mappings and apply the [disabled styles](#disabled-styles).
-- Follow the [keyboard focus rules](../docs/design/stitch/README.md#keyboard-focus)
-  when suppressing browser outlines.
-
-### Button
-
-Import `Button` from `@/components/ui/button`. Its API follows shadcn and its
-styles follow the
-[Stitch button decisions](../docs/design/stitch/README.md#button-treatments).
-
-Set `type="submit"` for form submission. Provide an accessible name such as
-`aria-label` for icon-only buttons. See the [Button stories](src/components/ui/button.stories.ts)
-for variants and states in both themes. Style disabled Base UI buttons with
-`data-disabled` to also cover `focusableWhenDisabled`.
-
-### Input
-
-Import `Input` from `@/components/ui/input`. It accepts native input props.
-Use `defaultValue` for an uncontrolled input. For a controlled input, update
-`value` in `onChange`. The native `size` prop is a character count.
-
-Provide a visible label linked with `htmlFor` and `id`, or an `aria-label`.
-Use `aria-invalid` with `aria-describedby` to associate an error message.
-See the [Input stories](src/components/ui/input.stories.ts) for input types,
-disabled and read-only states, errors, and keyboard focus in both themes.
 
 ### Color aliases scheduled for removal
 
@@ -131,3 +95,30 @@ Use canonical semantic names in new code. These aliases support existing primiti
 Remove an alias only after all application and Storybook references are migrated,
 including ring offsets and direct CSS variable references. Keep Stitch source
 roles such as `surface-container-*` and `primary-container`.
+
+## Adding shadcn components
+
+Add components from `frontend` with `bunx --bun shadcn@latest add <name>`.
+[components.json](components.json) defines the generator settings.
+
+Run the command with `--dry-run` first. The CLI also adds registry
+dependencies, such as `button` for `dialog`. The dry run lists the existing
+files that the CLI will overwrite. Keep the current versions of these files,
+and restore them with Git if the CLI replaces them. If the CLI regenerates
+`cn()` in `src/lib/utils.ts`, keep its import from `@/utils/customTailwindMerge`.
+
+Reconcile generated styles, including those of new dependency components, with
+the Stitch design rules:
+
+- Replace generated radius classes using the
+  [Stitch interpretation rules](../docs/design/stitch/README.md#using-the-references).
+- Preserve semantic role mappings and apply the [disabled styles](#disabled-styles).
+- Follow the [keyboard focus rules](../docs/design/stitch/README.md#keyboard-focus)
+  when suppressing browser outlines.
+
+After you reconcile the styles:
+
+- Add stories for the variants and states. Check them in the light and dark themes.
+- Add usage notes to [component usage](COMPONENTS.md#component-usage).
+- Update the component's [inventory](COMPONENTS.md) entry with its implementation
+  status and links to its code, stories, and usage.
