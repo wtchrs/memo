@@ -31,7 +31,7 @@ follow the [frontend README](README.md#adding-shadcn-components).
 | --- | --- | --- | --- |
 | Button | Implemented | Baseline | Actions and icon buttons. [Code](src/components/ui/button.tsx), [stories](src/components/ui/button.stories.ts), [usage](#button). |
 | Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](#input). |
-| Card | Planned | Baseline | Memo, search result, and tag surfaces. [Light component rules](../docs/design/stitch/cognitive_architecture/DESIGN.md#components), [dark component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Card | Implemented | Baseline | Memo, search result, and tag surfaces. [Code](src/components/ui/card.tsx), [stories](src/components/ui/card.stories.tsx), [usage](#card). |
 | Badge / Chip | Planned | Baseline | Tags and counts, including active states. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Checkbox | Planned | Baseline | Checklist state. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Kbd | Planned | Baseline | Shortcut hints in search fields and the quick switcher. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
@@ -136,3 +136,25 @@ Provide a visible label linked with `htmlFor` and `id`, or an `aria-label`.
 Use `aria-invalid` with `aria-describedby` to associate an error message.
 See the [Input stories](src/components/ui/input.stories.ts) for input types,
 disabled and read-only states, errors, and keyboard focus in both themes.
+
+### Card
+
+Import `Card` and its parts from `@/components/ui/card`. Its API follows shadcn
+without the `size` prop. Its styles follow the
+[Stitch card decisions](../docs/design/stitch/README.md#card-treatments).
+
+`CardTitle` renders a `div`. Put a heading element in it when the title
+introduces the card content.
+
+Set `interactive` only on cards that are one link or button target, such as
+cards that open or select content. This prop changes only styles. The composite
+component provides the link or button and its action:
+
+- Put the link or button in the title, and stretch it over the card with
+  `after:absolute after:inset-0`. Keep its focus indicator.
+- Do not set a cursor on the card. The stretched link or button shows it.
+- Give other controls in the card `relative z-10` to keep them above the
+  stretched area.
+
+See the [Card stories](src/components/ui/card.stories.tsx) for compositions and
+keyboard focus in both themes.

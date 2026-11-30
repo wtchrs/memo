@@ -117,6 +117,27 @@ In both themes:
 - Keep expanded `outline`, `ghost`, and `secondary` triggers highlighted with
   their hover treatments.
 
+### Card treatments
+
+In both themes:
+
+- Use 16px card padding, 16px gaps between card sections, and 8px gaps in the
+  card header. The 20px padding in the dashboard and search exports is off the
+  8px grid.
+- Use `border` at 40% opacity for footer dividers. The dark `outline-variant`
+  matches the card surface.
+- On hover, change only the border, shadow, and title color of interactive
+  cards, with the default 150ms transition. Use `primary` for the title, as in
+  the [search screen](search/code.html). Keep the card surface. The dark
+  Elevation 2 surface lowers the contrast of supporting text below 4.5:1.
+- Use `primary` at 50% opacity for the hover border, as in the
+  [light tag screen](tag/code.html). At 20%, the light hover border is lighter
+  than the resting border.
+- Make the whole area of an interactive card one click target with a pointer
+  cursor, as in the [dashboard](dashboard/code.html).
+- Show the hover treatment of interactive cards while an element inside them
+  has keyboard focus.
+
 ### Dark theme mapping
 
 Resolve the dark document's conflicting palettes in favor of explicit `dark-*`
