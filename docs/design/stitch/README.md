@@ -30,6 +30,12 @@ Within the applicable theme's DESIGN.md, component-specific rules take precedenc
 over general rules for the same element, property, and state. Use general rules
 where no component-specific rule applies.
 
+Treat DESIGN.md and recorded decisions as primary sources, and screenshots and
+HTML as secondary sources. A DESIGN.md description that omits a property does
+not define it. If secondary sources show a value that no primary source defines,
+treat it as a source conflict, unless all secondary sources agree and you use
+their value.
+
 Translate these references into the existing React/Tailwind frontend and shadcn
 components. The HTML files are static prototypes with placeholder content and
 do not define the application's feature requirements.
