@@ -138,6 +138,25 @@ In both themes:
 - Show the hover treatment of interactive cards while an element inside them
   has keyboard focus.
 
+### Badge and chip treatments
+
+- Use a 4px radius for tags and count badges, as in the screen references,
+  instead of the pill shape in DESIGN.md.
+- Use `label-md` for chip text. The light document also specifies `label-caps`
+  for memo card tags.
+- Use `secondary` for default chip text in the light theme.
+- Give default dark chips a 1px `border` stroke. The dark chip surface, card
+  surface, and `outline-variant` have the same color.
+- Treat emphasized chips in the screen references as active or filtered chips.
+  In the light theme, use `primary` at 10% opacity for their fill and `primary`
+  for their text.
+- For dark active chips, use `primary` at 15% opacity for the fill, `primary`
+  at 50% opacity for the border, and `primary-fixed-dim` for the text.
+  The DESIGN.md text and fill have a contrast below 4.5:1, and the solid fill
+  is too strong.
+- On hover, raise the surface of interactive chips by one level, as in the
+  [editor](editor/code.html). Do not use the active treatment for hover.
+
 ### Dark theme mapping
 
 Resolve the dark document's conflicting palettes in favor of explicit `dark-*`

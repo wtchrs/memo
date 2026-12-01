@@ -32,7 +32,7 @@ follow the [frontend README](README.md#adding-shadcn-components).
 | Button | Implemented | Baseline | Actions and icon buttons. [Code](src/components/ui/button.tsx), [stories](src/components/ui/button.stories.ts), [usage](#button). |
 | Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](#input). |
 | Card | Implemented | Baseline | Memo, search result, and tag surfaces. [Code](src/components/ui/card.tsx), [stories](src/components/ui/card.stories.tsx), [usage](#card). |
-| Badge / Chip | Planned | Baseline | Tags and counts, including active states. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Badge / Chip | Implemented | Baseline | Tags and counts, including active states. [Code](src/components/ui/badge.tsx), [stories](src/components/ui/badge.stories.tsx), [usage](#badge). |
 | Checkbox | Planned | Baseline | Checklist state. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Kbd | Planned | Baseline | Shortcut hints in search fields and the quick switcher. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | InputGroup | Planned | Baseline | Input with an icon, shortcut hint, or clear action. [Search HTML](../docs/design/stitch/search/code.html). |
@@ -60,7 +60,7 @@ Composite components combine UI primitives with application content and behavior
 | QuickSwitcher | Planned | Baseline | Modal search with recent queries and memo results. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | MemoGrid | Planned | Baseline | Responsive memo card collection. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
 | MemoCard / ChecklistPreview | Planned | Baseline | Memo title, content preview, metadata, and checklist content. [Dashboard HTML](../docs/design/stitch/dashboard/code.html). |
-| TagChip / MemoMetadata | Planned | Baseline | Memo tags and dates. [Editor HTML](../docs/design/stitch/editor/code.html), [component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| TagChip / MemoMetadata | Planned | Baseline | Memo tags and dates. Show tag names in their stored letter case, after a `#` prefix. [Editor HTML](../docs/design/stitch/editor/code.html), [component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | SearchResultsHeader / SearchSortControl | Planned | Baseline | Result count and sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
 | SearchResultCard / SearchResultSnippet | Planned | Baseline | Memo match preview with highlighted query text. [Search HTML](../docs/design/stitch/search/code.html). |
 | EditorHeader | Planned | Baseline | Editor actions and save status. Confirm individual actions against application scope. [Editor HTML](../docs/design/stitch/editor/code.html). |
@@ -85,7 +85,7 @@ or presentation. Resolve the open points before implementing each component.
 | Tooltip | UI | Planned | Pending | Explain icon actions. Define triggers, delay, placement, and keyboard and touch behavior. |
 | Popover | UI | Planned | Pending | Container for tag selection. Define placement, dismissal, and focus behavior with TagPicker. |
 | Combobox | UI | Planned | Pending | Search and select tags. Define matching, keyboard behavior, and selection feedback with TagPicker. |
-| TagPicker | Composite | Planned | Pending | Add memo tags with Popover and Combobox. Define multiple selection, duplicate handling, and whether users can create tags. |
+| TagPicker | Composite | Planned | Pending | Add memo tags with Popover and Combobox. Define multiple selection, duplicate handling including letter case, allowed characters, and whether users can create tags. |
 | Skeleton / Spinner | UI | Planned | Pending | Show loading. Define where each applies, display timing, and accessible status text. |
 | EmptyState | Composite | Planned | Pending | Explain empty memo, tag, and search results. Define copy and available actions for each context. |
 | Error and status feedback | UI / composite; split pending | Planned | Pending | Show progress, success, and failure. Define inline messages versus notifications, persistence, dismissal, retries, and assistive announcements. |
@@ -158,3 +158,18 @@ component provides the link or button and its action:
 
 See the [Card stories](src/components/ui/card.stories.tsx) for compositions and
 keyboard focus in both themes.
+
+### Badge
+
+Import `Badge` from `@/components/ui/badge`. Its API follows shadcn with only
+the `default` and `active` variants. It adds a `size` prop: use `default` for
+tags and `sm` for counts. Its styles follow the
+[Stitch chip decisions](../docs/design/stitch/README.md#badge-and-chip-treatments).
+
+Badge renders a `span`. To make a chip interactive, pass a link or button with
+`render`, for example `render={<a href="..." />}`. Only these elements get
+hover styles and keyboard focus. The `active` variant changes only styles. For
+a filter toggle, set `aria-pressed` on the button.
+
+See the [Badge stories](src/components/ui/badge.stories.tsx) for variants,
+interactive chips, keyboard focus, and chips on a card in both themes.

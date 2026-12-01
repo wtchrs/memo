@@ -45,6 +45,7 @@
   --code-border: var(--ds-palette-outline-variant);
   --selection: var(--ds-palette-selection);
   --selection-foreground: var(--ds-palette-on-primary-fixed);
+  --chip-foreground: var(--ds-palette-secondary);
 
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
@@ -132,6 +133,7 @@
   --color-code-border: var(--code-border);
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
+  --color-chip-foreground: var(--chip-foreground);
 
   /* shadcn semantic roles */
   --color-background: var(--background);
