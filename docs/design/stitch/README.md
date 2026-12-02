@@ -157,6 +157,20 @@ In both themes:
 - On hover, raise the surface of interactive chips by one level, as in the
   [editor](editor/code.html). Do not use the active treatment for hover.
 
+### Checkbox treatments
+
+In the dark theme, use `muted-foreground` for the stroke of unchecked
+checkboxes. The DESIGN.md `#475569` stroke has a contrast below 3:1 against
+the card surface.
+
+In the dark theme, use `muted-foreground` at 85% opacity for the text of
+checked items. The DESIGN.md `#64748b` text has a contrast below 4.5:1 against
+the card surface.
+
+In both themes, use `disabled-fg` for the stroke of disabled unchecked
+checkboxes. A `disabled-border` stroke is almost invisible on the light card
+surface and hides the box.
+
 ### Dark theme mapping
 
 Resolve the dark document's conflicting palettes in favor of explicit `dark-*`

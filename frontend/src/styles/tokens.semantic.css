@@ -46,6 +46,8 @@
   --selection: var(--ds-palette-selection);
   --selection-foreground: var(--ds-palette-on-primary-fixed);
   --chip-foreground: var(--ds-palette-secondary);
+  --checkbox-border: var(--outline);
+  --checkbox-background: transparent;
 
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
@@ -76,6 +78,8 @@
   --scrim: color-mix(in srgb, var(--surface-container-lowest) 75%, transparent);
   --selection-foreground: var(--foreground);
   --sidebar: var(--surface-container-lowest);
+  --checkbox-border: var(--muted-foreground);
+  --checkbox-background: var(--surface-container-lowest);
 }
 
 /* expose as Tailwind class */
@@ -134,6 +138,8 @@
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
   --color-chip-foreground: var(--chip-foreground);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-checkbox-background: var(--checkbox-background);
 
   /* shadcn semantic roles */
   --color-background: var(--background);

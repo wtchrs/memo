@@ -33,7 +33,7 @@ follow the [frontend README](README.md#adding-shadcn-components).
 | Input | Implemented | Baseline | Single-line input. [Code](src/components/ui/input.tsx), [stories](src/components/ui/input.stories.ts), [usage](#input). |
 | Card | Implemented | Baseline | Memo, search result, and tag surfaces. [Code](src/components/ui/card.tsx), [stories](src/components/ui/card.stories.tsx), [usage](#card). |
 | Badge / Chip | Implemented | Baseline | Tags and counts, including active states. [Code](src/components/ui/badge.tsx), [stories](src/components/ui/badge.stories.tsx), [usage](#badge). |
-| Checkbox | Planned | Baseline | Checklist state. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| Checkbox | Implemented | Baseline | Checklist state. [Code](src/components/ui/checkbox.tsx), [stories](src/components/ui/checkbox.stories.tsx), [usage](#checkbox). |
 | Kbd | Planned | Baseline | Shortcut hints in search fields and the quick switcher. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | InputGroup | Planned | Baseline | Input with an icon, shortcut hint, or clear action. [Search HTML](../docs/design/stitch/search/code.html). |
 | Select | Planned | Baseline | Search result sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
@@ -173,3 +173,19 @@ a filter toggle, set `aria-pressed` on the button.
 
 See the [Badge stories](src/components/ui/badge.stories.tsx) for variants,
 interactive chips, keyboard focus, and chips on a card in both themes.
+
+### Checkbox
+
+Import `Checkbox` from `@/components/ui/checkbox`. Its API follows shadcn and
+the Base UI Checkbox root. Its styles follow the
+[Stitch checkbox decisions](../docs/design/stitch/README.md#checkbox-treatments).
+Use `defaultChecked` for an uncontrolled checkbox.
+For a controlled checkbox, update `checked` in `onCheckedChange`.
+Do not use `indeterminate`. It shows the check icon in an unchecked box.
+
+Wrap the checkbox and its text in a `label`, or provide an `aria-label`.
+Checkbox styles only the box. To style the text of checked items, put the text
+in an element after the checkbox and use `peer-data-checked:`.
+
+See the [Checkbox stories](src/components/ui/checkbox.stories.tsx) for states,
+labels, keyboard focus, and checkboxes on a card in both themes.
