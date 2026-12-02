@@ -111,7 +111,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
             data-slot="card-footer"
             // Margins keep the divider inside the card padding, as in the memo card references.
             className={cn(
-                "mx-(--card-spacing) flex items-center border-t border-border/40 pt-(--card-spacing)",
+                "mx-(--card-spacing) flex items-center border-t border-border pt-(--card-spacing)",
                 className
             )}
             {...props}

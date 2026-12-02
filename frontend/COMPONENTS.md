@@ -38,7 +38,7 @@ follow the [frontend README](README.md#adding-shadcn-components).
 | InputGroup | Planned | Baseline | Input with an icon, shortcut hint, or clear action. [Search HTML](../docs/design/stitch/search/code.html). |
 | Select | Planned | Baseline | Search result sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
 | Toggle / ToggleGroup | Planned | Baseline | Selected view mode. [Tags HTML](../docs/design/stitch/tag/code.html). |
-| Separator | Planned | Baseline | Card, panel, and toolbar divisions. [Editor HTML](../docs/design/stitch/editor/code.html). |
+| Separator | Implemented | Baseline | Card, panel, and toolbar divisions. [Code](src/components/ui/separator.tsx), [stories](src/components/ui/separator.stories.tsx), [usage](#separator). |
 | Dialog | Planned | Baseline | Quick switcher modal. [Overlay and component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md). |
 | Command / Listbox | Planned | Baseline | Searchable quick switcher results with keyboard selection. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | Sheet / Drawer | Planned | Baseline | Navigation on smaller screens. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
@@ -189,3 +189,26 @@ in an element after the checkbox and use `peer-data-checked:`.
 
 See the [Checkbox stories](src/components/ui/checkbox.stories.tsx) for states,
 labels, keyboard focus, and checkboxes on a card in both themes.
+
+### Separator
+
+Import `Separator` from `@/components/ui/separator`. Its API follows shadcn and
+the Base UI Separator. Its styles follow the
+[Stitch divider decision](../docs/design/stitch/README.md#dividers).
+
+Separator renders a `div` with the `separator` role, so assistive technology
+announces it. Use it between groups of content or toolbar controls. For the
+edge of a container, use a border instead.
+
+Separator stretches across its container. Place a horizontal separator in a
+block layout, a flex column, or a grid. Place a vertical separator in a flex row
+or a grid. In other layouts, it has no length and is not visible. Use margin
+classes to shorten it or to add space around it.
+
+Separator draws its line with a border. To change the line color, use a
+`border-*` color class. To change the thickness, use `data-horizontal:border-t-2`
+or `data-vertical:border-l-2`. Border width classes without these variants do
+not override the orientation styles. Do not use `bg-*` or size classes.
+
+See the [Separator stories](src/components/ui/separator.stories.tsx) for both
+orientations and separators in sections, toolbars, and cards in both themes.

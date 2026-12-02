@@ -124,8 +124,6 @@ In both themes:
 - Use 16px card padding, 16px gaps between card sections, and 8px gaps in the
   card header. The 20px padding in the dashboard and search exports is off the
   8px grid.
-- Use `border` at 40% opacity for footer dividers. The dark `outline-variant`
-  matches the card surface.
 - On hover, change only the border, shadow, and title color of interactive
   cards, with the default 150ms transition. Use `primary` for the title, as in
   the [search screen](search/code.html). Keep the card surface. The dark
@@ -137,6 +135,13 @@ In both themes:
   cursor, as in the [dashboard](dashboard/code.html).
 - Show the hover treatment of interactive cards while an element inside them
   has keyboard focus.
+
+### Dividers
+
+In both themes, use `border` at full opacity for dividers between sections,
+card footers, and toolbar groups. The screen references use different divider
+colors and opacities, and the dark `outline-variant` matches the card surface.
+Lower opacities make `border` dividers too faint, especially in the dark theme.
 
 ### Badge and chip treatments
 
