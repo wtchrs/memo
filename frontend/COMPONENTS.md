@@ -41,7 +41,7 @@ follow the [frontend README](README.md#adding-shadcn-components).
 | Separator | Implemented | Baseline | Card, panel, and toolbar divisions. [Code](src/components/ui/separator.tsx), [stories](src/components/ui/separator.stories.tsx), [usage](#separator). |
 | Dialog | Planned | Baseline | Quick switcher modal. [Overlay and component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md). |
 | Command / Listbox | Planned | Baseline | Searchable quick switcher results with keyboard selection. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
-| Sheet / Drawer | Planned | Baseline | Navigation on smaller screens. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
+| Sheet | Implemented | Baseline | Edge panel for navigation on smaller screens. [Code](src/components/ui/sheet.tsx), [stories](src/components/ui/sheet.stories.tsx), [usage](#sheet). |
 | Textarea | Planned | Pending | Raw Markdown input. Define sizing, scrolling, and keyboard behavior for the editor. See the [editor scope decision](../docs/design/stitch/README.md#editor-scope). |
 | Highlight | Planned | Baseline | Search matches in memo snippets. [Search HTML](../docs/design/stitch/search/code.html). |
 | Switch | Review | Baseline | Boolean properties if the corresponding features are included. [Editor HTML](../docs/design/stitch/editor/code.html). |
@@ -212,3 +212,23 @@ not override the orientation styles. Do not use `bg-*` or size classes.
 
 See the [Separator stories](src/components/ui/separator.stories.tsx) for both
 orientations and separators in sections, toolbars, and cards in both themes.
+
+### Sheet
+
+Import `Sheet` and its parts from `@/components/ui/sheet`. Its API follows
+shadcn and the Base UI Dialog. Its styles follow the
+[Stitch overlay decisions](../docs/design/stitch/README.md#overlays).
+
+Put a `SheetTitle` in each sheet. It gives the sheet its accessible name.
+To hide the title, add `sr-only` to it. To render a trigger or close action as
+a styled button, pass `render={<Button />}` to `SheetTrigger` or `SheetClose`.
+
+Set `side="left"` for navigation. The width classes of `SheetContent` apply
+only to the current side. To change the width, use a class with the same side
+variant, for example `data-[side=left]:w-sidebar-width`. A class without the
+variant does not override the default width. On screens 640px and wider, the
+default maximum width is 384px. To make a wider sheet, also set the maximum
+width with the same variants, for example `data-[side=left]:sm:max-w-md`.
+
+See the [Sheet stories](src/components/ui/sheet.stories.tsx) for each side,
+navigation, and keyboard focus in both themes.

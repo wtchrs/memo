@@ -74,7 +74,14 @@ Light component roles without a source definition use the surface hierarchy:
 code uses the low container, selection uses the primary fixed pair, and
 secondary hover uses the high container. Input backgrounds use the canvas.
 Popovers and modals use the card surface and shared border.
-Modals use a 10% foreground scrim. Use an 8px overlay blur in both themes.
+
+### Overlays
+
+In the light theme, modals use a 10% foreground scrim. Use an 8px overlay blur
+in both themes.
+
+Give modal surfaces, such as dialogs and sheets, the level 2 shadow in both
+themes. DESIGN.md does not give a value for overlay shadows.
 
 ### Disabled controls
 
