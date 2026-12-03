@@ -69,8 +69,18 @@ Keep the standard size aliases for shadcn and `text-heading-*` while the
 Heading primitive uses them.
 
 Use the configured `twMerge` from `src/utils/customTailwindMerge.ts` when
-merging component classes. Register new named text sizes there. This lets
-size overrides replace earlier sizes without removing text colors.
+merging component classes. Register a new theme value there when
+tailwind-merge does not accept its name by default:
+
+- Text size, shadow, blur, or radius names that are not T-shirt sizes,
+  such as `elev-1`.
+- Spacing names that are not numbers.
+- Font weight names that Tailwind does not define, such as `regular`.
+
+Colors and font families need no registration. An unregistered spacing,
+blur, or radius name does not replace an earlier class of the same utility.
+An unregistered text size, shadow, or font weight is merged as a text color,
+shadow color, or font family, so it can remove that class.
 
 ### Disabled styles
 

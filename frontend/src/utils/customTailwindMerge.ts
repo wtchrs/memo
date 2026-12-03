@@ -20,13 +20,33 @@ export const twMerge = extendTailwindMerge({
                 'heading-lg',
             ],
 
+            // --spacing-*
+            spacing: [
+                'unit',
+                'gutter',
+                'gutter-lg',
+                'margin',
+                'margin-mobile',
+                'margin-tablet',
+                'margin-desktop',
+                'space-xs',
+                'space-sm',
+                'space-md',
+                'space-lg',
+                'space-xl',
+                'space-2xl',
+                'sidebar-width',
+                'max-width-editor',
+            ],
+
+            // --blur-overlay
+            blur: ['overlay'],
+
             // --shadow-elev-1 / elev-2
             shadow: ['elev-1', 'elev-2'],
 
             // --font-weight-regular
             'font-weight': ['regular'],
-
-            // not needed to add color and radius in general.
         },
     },
 })
