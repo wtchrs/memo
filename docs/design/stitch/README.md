@@ -154,8 +154,8 @@ Lower opacities make `border` dividers too faint, especially in the dark theme.
 
 - Use a 4px radius for tags and count badges, as in the screen references,
   instead of the pill shape in DESIGN.md.
-- Use `label-md` for chip text. The light document also specifies `label-caps`
-  for memo card tags.
+- Use `label-md` for chip text, including memo card tags. The light document
+  specifies `label-caps` for memo card tags.
 - Use `secondary` for default chip text in the light theme.
 - Give default dark chips a 1px `border` stroke. The dark chip surface, card
   surface, and `outline-variant` have the same color.
@@ -168,6 +168,12 @@ Lower opacities make `border` dividers too faint, especially in the dark theme.
   is too strong.
 - On hover, raise the surface of interactive chips by one level, as in the
   [editor](editor/code.html). Do not use the active treatment for hover.
+
+### Memo dates
+
+Show memo dates as plain text in cards and the editor, as in the dashboard and
+search references. Do not use the editor reference's date chip with a calendar
+icon. It looks like a tag.
 
 ### Checkbox treatments
 

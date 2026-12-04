@@ -60,7 +60,7 @@ Composite components combine UI primitives with application content and behavior
 | QuickSwitcher | Planned | Baseline | Modal search with recent queries and memo results. [Component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
 | MemoGrid | Planned | Baseline | Responsive memo card collection. [Layout rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#layout--spacing). |
 | MemoCard / ChecklistPreview | Planned | Baseline | Memo title, content preview, metadata, and checklist content. [Dashboard HTML](../docs/design/stitch/dashboard/code.html). |
-| TagChip / MemoMetadata | Planned | Baseline | Memo tags and dates. Show tag names in their stored letter case, after a `#` prefix. [Editor HTML](../docs/design/stitch/editor/code.html), [component rules](../docs/design/stitch/cognitive_architecture/dark/DESIGN.md#components). |
+| TagChip / MemoMetadata | Implemented | Baseline | Tag chips, and memo dates with their tags. [TagChip code](src/components/tag-chip.tsx) and [stories](src/components/tag-chip.stories.tsx), [MemoMetadata code](src/components/memo-metadata.tsx) and [stories](src/components/memo-metadata.stories.tsx), [usage](#tagchip-and-memometadata). |
 | SearchResultsHeader / SearchSortControl | Planned | Baseline | Result count and sort selection. [Search HTML](../docs/design/stitch/search/code.html). |
 | SearchResultCard / SearchResultSnippet | Planned | Baseline | Memo match preview with highlighted query text. [Search HTML](../docs/design/stitch/search/code.html). |
 | EditorHeader | Planned | Baseline | Editor actions and save status. Confirm individual actions against application scope. [Editor HTML](../docs/design/stitch/editor/code.html). |
@@ -232,3 +232,22 @@ width with the same variants, for example `data-[side=left]:sm:max-w-md`.
 
 See the [Sheet stories](src/components/ui/sheet.stories.tsx) for each side,
 navigation, and keyboard focus in both themes.
+
+### TagChip and MemoMetadata
+
+Import `TagChip` from `@/components/tag-chip` and `MemoMetadata` from
+`@/components/memo-metadata`.
+
+TagChip shows one tag after a `#` prefix. Pass `tag` without the prefix, in its
+stored letter case. TagChip accepts Badge props except `size` and `children`.
+For interactive chips and filter toggles, follow the [Badge usage](#badge).
+TagChip truncates long tag names to the width of its container.
+
+MemoMetadata shows the creation date of a memo and its tags. It formats the
+date in the reader's locale and puts the tags in a list. Its tags are not
+interactive. Its items wrap. To put the date and the tags at opposite ends, as
+in a card footer, add `w-full justify-between`.
+
+See the [TagChip stories](src/components/tag-chip.stories.tsx) and the
+[MemoMetadata stories](src/components/memo-metadata.stories.tsx) for long tag
+names, a card footer, and the editor in both themes.
