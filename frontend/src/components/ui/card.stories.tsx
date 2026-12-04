@@ -53,7 +53,7 @@ const meta = {
                 </p>
             </CardContent>
             <CardFooter>
-                <time dateTime="2026-10-24" className="font-label-md text-label-md text-muted-foreground">
+                <time dateTime="2026-10-24" className="font-mono text-label-md text-muted-foreground">
                     Oct 24, 2026
                 </time>
             </CardFooter>
@@ -163,7 +163,7 @@ export const Interactive: Story = {
                 </p>
             </CardContent>
             <CardFooter>
-                <time dateTime="2026-10-20" className="font-label-md text-label-md text-muted-foreground">
+                <time dateTime="2026-10-20" className="font-mono text-label-md text-muted-foreground">
                     Oct 20, 2026
                 </time>
             </CardFooter>
